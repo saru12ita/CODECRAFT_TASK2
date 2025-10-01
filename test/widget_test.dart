@@ -7,24 +7,28 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:task2/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('World Clock app renders correctly', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Check App title
+    expect(find.text('World Clock'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Verify Current Location card exists
+    expect(find.text('Current Location'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Verify World Cities list is rendered
+    expect(find.text('World Cities'), findsOneWidget);
+    expect(find.text('Kathmandu'), findsOneWidget);
+    expect(find.text('London'), findsOneWidget);
+    expect(find.text('New York'), findsOneWidget);
+    expect(find.text('Tokyo'), findsOneWidget);
+
+    // Verify bottom navigation exists
+    expect(find.byIcon(Icons.access_time), findsOneWidget);
+    expect(find.byIcon(Icons.alarm), findsOneWidget);
+    expect(find.byIcon(Icons.timer), findsOneWidget);
   });
 }
